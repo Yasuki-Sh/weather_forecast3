@@ -1,4 +1,4 @@
-package com.example.weather_forecast3.data
+package com.example.weather_forecast3.data.remote
 
 import com.example.weather_forecast3.data.model.WeeklyForecastResponse
 import retrofit2.http.GET
