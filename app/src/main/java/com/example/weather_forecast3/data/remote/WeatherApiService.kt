@@ -5,7 +5,7 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 
 interface WeatherApiService {
-    @GET("bosai/forecast/data/forecast/{areaCode}.json")
+    @GET("data/forecast/{areaCode}.json")
     suspend fun getWeeklyForecast(
         @Path("areaCode") areaCode: String
     ): List<WeeklyForecastResponse>
