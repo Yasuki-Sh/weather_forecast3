@@ -21,6 +21,7 @@ class WeatherViewModel : ViewModel() {
                     val forecast1 = WeatherUiModel(
                         prefecture = it[1].timeSeries[0].areas[0].area.name,
                         area = it[1].timeSeries[0].areas[0].area.name,
+                        date = it[1].timeSeries[0].timeDefines,
                         weather = it[1].timeSeries[0].areas[0].weatherCodes ?: emptyList(),
                         pops = it[1].timeSeries[0].areas[0].pops ?: emptyList(),
                         weathers = null
@@ -28,6 +29,7 @@ class WeatherViewModel : ViewModel() {
                     val forecast2 = WeatherUiModel(
                         prefecture = it[0].timeSeries[0].areas[0].area.name,
                         area = it[0].timeSeries[0].areas[0].area.name,
+                        date = it[0].timeSeries[0].timeDefines,
                         weather = it[0].timeSeries[0].areas[0].weatherCodes ?: emptyList(),
                         pops = emptyList(),
                         weathers = it[0].timeSeries[0].areas[0].weathers ?: emptyList()
@@ -35,6 +37,7 @@ class WeatherViewModel : ViewModel() {
                     val forecast3 = WeatherUiModel(
                         prefecture = it[0].timeSeries[0].areas[1].area.name,
                         area = it[0].timeSeries[0].areas[1].area.name,
+                        date = it[0].timeSeries[0].timeDefines,
                         weather = it[0].timeSeries[0].areas[1].weatherCodes ?: emptyList(),
                         pops = emptyList(),
                         weathers = it[0].timeSeries[0].areas[1].weathers ?: emptyList()

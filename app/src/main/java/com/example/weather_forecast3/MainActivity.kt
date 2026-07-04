@@ -39,12 +39,15 @@ class MainActivity : AppCompatActivity() {
                         val result2 = uiState.forecast2
                         val result3 = uiState.forecast3
                         binding.textView3.text = "エリア: ${result1.area}\n"+
+                                "日付: ${result1.date.joinToString(", ")}\n"+
                                 "天気: ${result1.weather.joinToString(", ")}\n"+
                                 "降水確率: ${result1.pops?.joinToString("%, ")}%"
                         binding.textView4.text = "エリア: ${result2.area}\n"+
+                                "日付: ${result2.date.joinToString(", ")}\n"+
                                 "天気: ${result2.weather.joinToString(", ")}\n"+
                                 "予報: ${result2.weathers?.joinToString("\n")}"
                         binding.textView5.text = "エリア: ${result3.area}\n"+
+                                "日付: ${result3.date.joinToString(", ")}\n"+
                                 "天気: ${result3.weather.joinToString(", ")}\n"+
                                 "予報: ${result3.weathers?.joinToString("\n")}"
                     }
