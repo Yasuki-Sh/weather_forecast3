@@ -8,6 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import coil.decode.SvgDecoder
+import coil.load
 import com.example.weather_forecast3.databinding.ActivityMainBinding
 import com.example.weather_forecast3.ui.WeatherUiState
 import com.example.weather_forecast3.ui.WeatherViewModel
@@ -38,18 +40,12 @@ class MainActivity : AppCompatActivity() {
                         val result1 = uiState.forecast1
                         val result2 = uiState.forecast2
                         val result3 = uiState.forecast3
-                        binding.textView3.text = "エリア: ${result1.area}\n"+
-                                "日付: ${result1.date.joinToString(", ")}\n"+
-                                "天気: ${result1.weather.joinToString(", ")}\n"+
-                                "降水確率: ${result1.pops?.joinToString("%, ")}%"
-                        binding.textView4.text = "エリア: ${result2.area}\n"+
-                                "日付: ${result2.date.joinToString(", ")}\n"+
-                                "天気: ${result2.weather.joinToString(", ")}\n"+
-                                "予報: ${result2.weathers?.joinToString("\n")}"
-                        binding.textView5.text = "エリア: ${result3.area}\n"+
-                                "日付: ${result3.date.joinToString(", ")}\n"+
-                                "天気: ${result3.weather.joinToString(", ")}\n"+
-                                "予報: ${result3.weathers?.joinToString("\n")}"
+                        binding.textView3.text = "エリア: ${result1.area}"
+                        binding.textView4.text = "日付: ${result1.date.joinToString(", ")}"
+                        binding.imageView.load(result1.weather.firstOrNull()) {
+                            decoderFactory(SvgDecoder.Factory())
+                        }
+                        binding.textView6.text = "降水確率: ${result1.pops?.joinToString("%, ")}%"
                     }
 
                     is WeatherUiState.Error -> {
