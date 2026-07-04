@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">weather_forecast3</string>
+    <string name="title">気象庁の予報</string>
 </resources>

@@ -1,9 +1,10 @@
 package com.example.weather_forecast3.ui
 
-import com.example.weather_forecast3.data.model.WeeklyForecastResponse
-
 sealed class WeatherUiState {
     object Loading : WeatherUiState()
-    data class Success(val forecasts: List<WeeklyForecastResponse>) : WeatherUiState()
+    data class Success(val forecast1: WeatherUiModel,
+                       val forecast2: WeatherUiModel,
+                       val forecast3: WeatherUiModel
+    ) : WeatherUiState()
     data class Error(val message: String) : WeatherUiState()
 }

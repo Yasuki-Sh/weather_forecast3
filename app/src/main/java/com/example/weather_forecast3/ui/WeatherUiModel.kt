@@ -4,5 +4,6 @@ data class WeatherUiModel (
     val prefecture: String,
     val area: String,
     val weather: List<String>,
-    val pops: List<String>
+    val pops: List<String>?,
+    val weathers: List<String>?
 )

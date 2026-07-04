@@ -16,6 +16,7 @@ data class TimeSeries(
 data class Areas(
     @SerializedName("area") val area: Area,
     @SerializedName("weatherCodes") val weatherCodes: List<String>? = null,
+    @SerializedName("weathers") val weathers: List<String>? = null,
     @SerializedName("pops") val pops: List<String>? = null,
 )
 

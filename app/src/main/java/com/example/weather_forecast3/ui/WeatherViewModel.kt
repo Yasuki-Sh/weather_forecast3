@@ -17,11 +17,32 @@ class WeatherViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.value = WeatherUiState.Loading
             repository.getWeeklyForecast(areaCode).fold(
-                onSuccess = { forecasts ->
-                    _uiState.value = WeatherUiState.Success(forecasts)
+                onSuccess = {
+                    val forecast1 = WeatherUiModel(
+                        prefecture = it[1].timeSeries[0].areas[0].area.name,
+                        area = it[1].timeSeries[0].areas[0].area.name,
+                        weather = it[1].timeSeries[0].areas[0].weatherCodes ?: emptyList(),
+                        pops = it[1].timeSeries[0].areas[0].pops ?: emptyList(),
+                        weathers = null
+                    )
+                    val forecast2 = WeatherUiModel(
+                        prefecture = it[0].timeSeries[0].areas[0].area.name,
+                        area = it[0].timeSeries[0].areas[0].area.name,
+                        weather = it[0].timeSeries[0].areas[0].weatherCodes ?: emptyList(),
+                        pops = emptyList(),
+                        weathers = it[0].timeSeries[0].areas[0].weathers ?: emptyList()
+                    )
+                    val forecast3 = WeatherUiModel(
+                        prefecture = it[0].timeSeries[0].areas[1].area.name,
+                        area = it[0].timeSeries[0].areas[1].area.name,
+                        weather = it[0].timeSeries[0].areas[1].weatherCodes ?: emptyList(),
+                        pops = emptyList(),
+                        weathers = it[0].timeSeries[0].areas[1].weathers ?: emptyList()
+                    )
+                    _uiState.value = WeatherUiState.Success(forecast1, forecast2, forecast3)
                 },
                 onFailure = { exception ->
-                    _uiState.value = WeatherUiState.Error(exception.message ?: "Unknown error")
+                    _uiState.value = WeatherUiState.Error(exception.message ?: "情報の取得に失敗しました")
                 }
             )
         }
