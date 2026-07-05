@@ -8,11 +8,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import coil.decode.SvgDecoder
-import coil.load
 import com.example.weather_forecast3.databinding.ActivityMainBinding
 import com.example.weather_forecast3.ui.WeatherUiState
 import com.example.weather_forecast3.ui.WeatherViewModel
+import com.example.weather_forecast3.ui.components.WeatherFragment
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -36,16 +35,12 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     is WeatherUiState.Success -> {
-                        binding.textView2.text = uiState.forecast1.prefecture
-                        val result1 = uiState.forecast1
-                        val result2 = uiState.forecast2
-                        val result3 = uiState.forecast3
-                        binding.textView3.text = "エリア: ${result1.area}"
-                        binding.textView4.text = "日付: ${result1.date.joinToString(", ")}"
-                        binding.imageView.load(result1.weather.firstOrNull()) {
-                            decoderFactory(SvgDecoder.Factory())
-                        }
-                        binding.textView6.text = "降水確率: ${result1.pops?.joinToString("%, ")}%"
+                        binding.textView2.text = uiState.dailyForecast.first().prefecture
+                        binding.textView3.text = "週間予報"
+                        supportFragmentManager
+                            .beginTransaction()
+                            .replace(R.id.fl_activity_main, WeatherFragment())
+                            .commit()
                     }
 
                     is WeatherUiState.Error -> {
