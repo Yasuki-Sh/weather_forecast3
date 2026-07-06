@@ -39,7 +39,17 @@ class MainActivity : AppCompatActivity() {
                         binding.textView3.text = "週間予報"
                         supportFragmentManager
                             .beginTransaction()
-                            .replace(R.id.fl_activity_main, WeatherFragment())
+                            .replace(R.id.fl_activity_main, WeatherFragment.newInstance(0))
+                            .commit()
+                        binding.textView4.text = uiState.dailyForecast2.first().prefecture
+                        supportFragmentManager
+                            .beginTransaction()
+                            .replace(R.id.fl_activity_main2, WeatherFragment.newInstance(1))
+                            .commit()
+                        binding.textView5.text = uiState.dailyForecast3.first().prefecture
+                        supportFragmentManager
+                            .beginTransaction()
+                            .replace(R.id.fl_activity_main3, WeatherFragment.newInstance(2))
                             .commit()
                     }
 

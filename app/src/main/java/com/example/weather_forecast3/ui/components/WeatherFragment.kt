@@ -19,6 +19,16 @@ import kotlinx.coroutines.launch
 class WeatherFragment: Fragment() {
     private val viewModel: WeatherViewModel by activityViewModels()
 
+    companion object {
+        fun newInstance(type: Int): WeatherFragment {
+            val fragment = WeatherFragment()
+            val args = Bundle()
+            args.putInt("display_type", type)
+            fragment.arguments = args
+            return fragment
+        }
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -35,24 +45,24 @@ class WeatherFragment: Fragment() {
         val adapter = WeatherViewAdapter(emptyList())
         weatherViewAdapter.adapter = adapter
 
+        val displayType = arguments?.getInt("display_type") ?: 0
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.uiState.collect { uiState ->
                 when (uiState) {
                     is WeatherUiState.Success -> {
-                        adapter.updateData(uiState.dailyForecast)
+                        val data = when(displayType) {
+                            0 -> uiState.dailyForecast
+                            1 -> uiState.dailyForecast2
+                            2 -> uiState.dailyForecast3
+                            else -> emptyList()
+                        }
+                        adapter.updateData(data)
                     }
                     else -> {}
                 }
             }
         }
-
-
-        weatherViewAdapter.addItemDecoration(
-            DividerItemDecoration(
-                view.context,
-                linearLayoutManager.orientation
-            )
-        )
         return view
     }
 }

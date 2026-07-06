@@ -20,6 +20,11 @@ class WeatherViewModel : ViewModel() {
                 onSuccess = { response ->
                     val timeDefines = response[1].timeSeries[0].timeDefines
                     val areaData = response[1].timeSeries[0].areas[0]
+                    val timeDefines2 = response[0].timeSeries[0].timeDefines
+                    val areaData2 = response[0].timeSeries[0].areas[0]
+                    val timeDefines3 = response[0].timeSeries[0].timeDefines
+                    val areaData3 = response[0].timeSeries[0].areas[1]
+
                     val dailyForecast = timeDefines.mapIndexed { index, date ->
                         DailyForecast(
                             prefecture = areaData.area.name,
@@ -28,7 +33,24 @@ class WeatherViewModel : ViewModel() {
                             pops = areaData.pops?.getOrNull(index) ?: ""
                         )
                     }
-                    _uiState.value = WeatherUiState.Success(dailyForecast)
+                    val dailyForecast2 = timeDefines2.mapIndexed { index, date ->
+                        DailyForecast(
+                            prefecture = areaData2.area.name,
+                            date = WeatherMapper.formatDate(date),
+                            weather = WeatherMapper.getWeatherIconUrl(areaData2.weatherCodes.getOrNull(index) ?: ""),
+                            pops = areaData2.pops?.getOrNull(index) ?: ""
+                        )
+                    }
+                    val dailyForecast3 = timeDefines3.mapIndexed { index, date ->
+                        DailyForecast(
+                            prefecture = areaData3.area.name,
+                            date = WeatherMapper.formatDate(date),
+                            weather = WeatherMapper.getWeatherIconUrl(areaData3.weatherCodes.getOrNull(index) ?: ""),
+                            pops = areaData3.pops?.getOrNull(index) ?: ""
+                        )
+                    }
+
+                    _uiState.value = WeatherUiState.Success(dailyForecast, dailyForecast2, dailyForecast3)
                 },
                 onFailure = { exception ->
                     _uiState.value = WeatherUiState.Error(exception.message ?: "情報の取得に失敗しました")
