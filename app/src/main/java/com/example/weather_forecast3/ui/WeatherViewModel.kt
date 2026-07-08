@@ -19,36 +19,59 @@ class WeatherViewModel : ViewModel() {
             repository.getWeeklyForecast(areaCode).fold(
                 onSuccess = { response ->
                     val timeDefines = response[1].timeSeries[0].timeDefines
-                    val areaData = response[1].timeSeries[0].areas[0]
+                    val areaData = response[1].timeSeries[0].areas.getOrNull(0)
                     val timeDefines2 = response[0].timeSeries[0].timeDefines
-                    val areaData2 = response[0].timeSeries[0].areas[0]
+                    val areaData2 = response[0].timeSeries[0].areas.getOrNull(0)
                     val timeDefines3 = response[0].timeSeries[0].timeDefines
-                    val areaData3 = response[0].timeSeries[0].areas[1]
+                    val areaData3 = response[0].timeSeries[0].areas.getOrNull(1)
 
-                    val dailyForecast = timeDefines.mapIndexed { index, date ->
-                        DailyForecast(
-                            prefecture = areaData.area.name,
-                            date = WeatherMapper.formatDate(date),
-                            weather = WeatherMapper.getWeatherIconUrl(areaData.weatherCodes.getOrNull(index) ?: ""),
-                            pops = areaData.pops?.getOrNull(index) ?: ""
-                        )
+                    val dailyForecast = if(areaData != null) {
+                        timeDefines.mapIndexed { index, date ->
+                            DailyForecast(
+                                prefecture = areaData.area.name,
+                                date = WeatherMapper.formatDate(date),
+                                weather = WeatherMapper.getWeatherIconUrl(
+                                    areaData.weatherCodes.getOrNull(
+                                        index
+                                    ) ?: ""
+                                ),
+                                pops = areaData.pops?.getOrNull(index) ?: ""
+                            )
+                        }
                     }
-                    val dailyForecast2 = timeDefines2.mapIndexed { index, date ->
-                        DailyForecast(
-                            prefecture = areaData2.area.name,
-                            date = WeatherMapper.formatDate(date),
-                            weather = WeatherMapper.getWeatherIconUrl(areaData2.weatherCodes.getOrNull(index) ?: ""),
-                            pops = areaData2.pops?.getOrNull(index) ?: ""
-                        )
+                    else emptyList()
+
+                    val dailyForecast2 = if (areaData2 != null) {
+                        timeDefines2.mapIndexed { index, date ->
+                            DailyForecast(
+                                prefecture = areaData2.area.name,
+                                date = WeatherMapper.formatDate(date),
+                                weather = WeatherMapper.getWeatherIconUrl(
+                                    areaData2.weatherCodes.getOrNull(
+                                        index
+                                    ) ?: ""
+                                ),
+                                pops = areaData2.pops?.getOrNull(index) ?: ""
+                            )
+                        }
                     }
-                    val dailyForecast3 = timeDefines3.mapIndexed { index, date ->
-                        DailyForecast(
-                            prefecture = areaData3.area.name,
-                            date = WeatherMapper.formatDate(date),
-                            weather = WeatherMapper.getWeatherIconUrl(areaData3.weatherCodes.getOrNull(index) ?: ""),
-                            pops = areaData3.pops?.getOrNull(index) ?: ""
-                        )
+                    else emptyList()
+
+                    val dailyForecast3 = if (areaData3 != null) {
+                        timeDefines3.mapIndexed { index, date ->
+                            DailyForecast(
+                                prefecture = areaData3.area.name,
+                                date = WeatherMapper.formatDate(date),
+                                weather = WeatherMapper.getWeatherIconUrl(
+                                    areaData3.weatherCodes.getOrNull(
+                                        index
+                                    ) ?: ""
+                                ),
+                                pops = areaData3.pops?.getOrNull(index) ?: ""
+                            )
+                        }
                     }
+                    else emptyList()
 
                     _uiState.value = WeatherUiState.Success(dailyForecast, dailyForecast2, dailyForecast3)
                 },

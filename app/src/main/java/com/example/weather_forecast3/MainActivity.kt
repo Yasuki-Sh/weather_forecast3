@@ -2,6 +2,8 @@ package com.example.weather_forecast3
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.widget.ArrayAdapter
+import android.widget.Spinner
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -11,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.weather_forecast3.databinding.ActivityMainBinding
 import com.example.weather_forecast3.ui.WeatherUiState
 import com.example.weather_forecast3.ui.WeatherViewModel
+import com.example.weather_forecast3.ui.components.AreaSpinnerListener
 import com.example.weather_forecast3.ui.components.WeatherFragment
 import kotlinx.coroutines.launch
 
@@ -25,8 +28,6 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(binding.root)
 
-        viewModel.fetchForecast("280000") // 例として兵庫県を設定
-
         lifecycleScope.launch {
             viewModel.uiState.collect { uiState ->
                 when (uiState) {
@@ -35,18 +36,18 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     is WeatherUiState.Success -> {
-                        binding.textView2.text = uiState.dailyForecast.first().prefecture
+                        binding.textView2.text = uiState.dailyForecast.firstOrNull()?.prefecture
                         binding.textView3.text = "週間予報"
                         supportFragmentManager
                             .beginTransaction()
                             .replace(R.id.fl_activity_main, WeatherFragment.newInstance(0))
                             .commit()
-                        binding.textView4.text = uiState.dailyForecast2.first().prefecture
+                        binding.textView4.text = uiState.dailyForecast2.firstOrNull()?.prefecture
                         supportFragmentManager
                             .beginTransaction()
                             .replace(R.id.fl_activity_main2, WeatherFragment.newInstance(1))
                             .commit()
-                        binding.textView5.text = uiState.dailyForecast3.first().prefecture
+                        binding.textView5.text = uiState.dailyForecast3.firstOrNull()?.prefecture
                         supportFragmentManager
                             .beginTransaction()
                             .replace(R.id.fl_activity_main3, WeatherFragment.newInstance(2))
@@ -59,6 +60,18 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+
+        val spinner: Spinner = findViewById(R.id.area_spinner)
+        ArrayAdapter.createFromResource(
+            this,
+            R.array.area_spinner,
+            android.R.layout.simple_spinner_item
+        ).also { adapter ->
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            spinner.adapter = adapter
+        }
+
+        spinner.onItemSelectedListener = AreaSpinnerListener(viewModel)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
