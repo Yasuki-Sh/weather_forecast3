@@ -53,8 +53,8 @@ class WeatherFragment: Fragment() {
                     is WeatherUiState.Success -> {
                         val data = when(displayType) {
                             0 -> uiState.dailyForecast
+                            1 -> uiState.dailyForecast2
                             2 -> uiState.dailyForecast3
-                            3 -> uiState.dailyForecast4
                             else -> emptyList()
                         }
                         adapter.updateData(data)
