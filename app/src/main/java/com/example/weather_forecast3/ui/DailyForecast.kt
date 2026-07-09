@@ -5,5 +5,8 @@ data class DailyForecast(
     val prefecture: String,
     val date: String,
     val weather: String,
-    val pops: String
+    val pops: String,
+    val weatherInfo: String,
+    val tempMin: String,
+    val tempMax: String
 )

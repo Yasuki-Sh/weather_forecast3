@@ -25,6 +25,7 @@ class WeatherViewAdapter(
         var dateText: TextView = itemView.findViewById(R.id.dateText)
         var weatherImage: ImageView = itemView.findViewById(R.id.weatherImage)
         var popText: TextView = itemView.findViewById(R.id.popText)
+        var tempText: TextView = itemView.findViewById(R.id.tempText)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WeatherViewHolder {
@@ -43,8 +44,11 @@ class WeatherViewAdapter(
             holder.popText.text = "${weather.pops}%"
         }
         else {
-            holder.popText.text = "0%"
+            holder.popText.text = "情報なし"
         }
+        if (weather.tempMin != "" && weather.tempMax != "")
+            holder.tempText.text = "${weather.tempMin}/${weather.tempMax}"
+        else holder.tempText.text = ""
     }
 
     override fun getItemCount(): Int = weatherData.size

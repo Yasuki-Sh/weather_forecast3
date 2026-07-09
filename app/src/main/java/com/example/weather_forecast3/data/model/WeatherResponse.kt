@@ -18,6 +18,8 @@ data class Areas(
     @SerializedName("weatherCodes") val weatherCodes: List<String>,
     @SerializedName("weathers") val weathers: List<String>? = null,
     @SerializedName("pops") val pops: List<String>? = null,
+    @SerializedName("tempsMin") val tempsMin: List<String>? = null,
+    @SerializedName("tempsMax") val tempsMax: List<String>? = null
 )
 
 data class Area(

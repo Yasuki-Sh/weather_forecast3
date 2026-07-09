@@ -45,58 +45,59 @@
 
     <FrameLayout
         android:id="@+id/fl_activity_main"
-        android:layout_width="392dp"
-        android:layout_height="113dp"
+        android:layout_width="410dp"
+        android:layout_height="150dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.473"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.242">
+        app:layout_constraintVertical_bias="0.254">
 
     </FrameLayout>
 
     <TextView
         android:id="@+id/textView4"
-        android:layout_width="212dp"
-        android:layout_height="22dp"
+        android:layout_width="214dp"
+        android:layout_height="27dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.165"
+        app:layout_constraintHorizontal_bias="0.177"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/fl_activity_main"
-        app:layout_constraintVertical_bias="0.038" />
+        app:layout_constraintVertical_bias="0.079" />
 
     <FrameLayout
         android:id="@+id/fl_activity_main2"
-        android:layout_width="393dp"
-        android:layout_height="110dp"
+        android:layout_width="390dp"
+        android:layout_height="140dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.529"
+        app:layout_constraintHorizontal_bias="0.523"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView4"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintVertical_bias="0.0">
+
+    </FrameLayout>
 
     <TextView
         android:id="@+id/textView5"
         android:layout_width="214dp"
         android:layout_height="27dp"
-        android:layout_marginTop="16dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.167"
+        app:layout_constraintHorizontal_bias="0.177"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/fl_activity_main2" />
 
     <FrameLayout
         android:id="@+id/fl_activity_main3"
-        android:layout_width="392dp"
-        android:layout_height="108dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_width="390dp"
+        android:layout_height="140dp"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.523"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView5"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toBottomOf="@+id/textView5">
+
+    </FrameLayout>
 
     <Spinner
         android:id="@+id/area_spinner"

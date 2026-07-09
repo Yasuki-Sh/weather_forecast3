@@ -20,10 +20,12 @@ class WeatherViewModel : ViewModel() {
                 onSuccess = { response ->
                     val timeDefines = response[1].timeSeries[0].timeDefines
                     val areaData = response[1].timeSeries[0].areas.getOrNull(0)
-                    val timeDefines2 = response[0].timeSeries[0].timeDefines
-                    val areaData2 = response[0].timeSeries[0].areas.getOrNull(0)
+                    val tempMin = response[1].timeSeries[1].areas.getOrNull(0)
+                    val tempMax = response[1].timeSeries[1].areas.getOrNull(0)
                     val timeDefines3 = response[0].timeSeries[0].timeDefines
-                    val areaData3 = response[0].timeSeries[0].areas.getOrNull(1)
+                    val areaData3 = response[0].timeSeries[0].areas.getOrNull(0)
+                    val timeDefines4 = response[0].timeSeries[0].timeDefines
+                    val areaData4 = response[0].timeSeries[0].areas.getOrNull(1)
 
                     val dailyForecast = if(areaData != null) {
                         timeDefines.mapIndexed { index, date ->
@@ -35,23 +37,10 @@ class WeatherViewModel : ViewModel() {
                                         index
                                     ) ?: ""
                                 ),
-                                pops = areaData.pops?.getOrNull(index) ?: ""
-                            )
-                        }
-                    }
-                    else emptyList()
-
-                    val dailyForecast2 = if (areaData2 != null) {
-                        timeDefines2.mapIndexed { index, date ->
-                            DailyForecast(
-                                prefecture = areaData2.area.name,
-                                date = WeatherMapper.formatDate(date),
-                                weather = WeatherMapper.getWeatherIconUrl(
-                                    areaData2.weatherCodes.getOrNull(
-                                        index
-                                    ) ?: ""
-                                ),
-                                pops = areaData2.pops?.getOrNull(index) ?: ""
+                                pops = areaData.pops?.getOrNull(index) ?: "",
+                                weatherInfo = areaData.weathers?.getOrNull(index) ?: "",
+                                tempMin = tempMin?.tempsMin?.getOrNull(index) ?: "",
+                                tempMax = tempMax?.tempsMax?.getOrNull(index) ?: ""
                             )
                         }
                     }
@@ -67,13 +56,35 @@ class WeatherViewModel : ViewModel() {
                                         index
                                     ) ?: ""
                                 ),
-                                pops = areaData3.pops?.getOrNull(index) ?: ""
+                                pops = areaData3.pops?.getOrNull(index) ?: "",
+                                weatherInfo = areaData3.weathers?.getOrNull(index) ?: "",
+                                tempMin = "",
+                                tempMax = ""
                             )
                         }
                     }
                     else emptyList()
 
-                    _uiState.value = WeatherUiState.Success(dailyForecast, dailyForecast2, dailyForecast3)
+                    val dailyForecast4 = if (areaData4 != null) {
+                        timeDefines4.mapIndexed { index, date ->
+                            DailyForecast(
+                                prefecture = areaData4.area.name,
+                                date = WeatherMapper.formatDate(date),
+                                weather = WeatherMapper.getWeatherIconUrl(
+                                    areaData4.weatherCodes.getOrNull(
+                                        index
+                                    ) ?: ""
+                                ),
+                                pops = areaData4.pops?.getOrNull(index) ?: "",
+                                weatherInfo = areaData4.weathers?.getOrNull(index) ?: "",
+                                tempMin = "",
+                                tempMax = ""
+                            )
+                        }
+                    }
+                    else emptyList()
+
+                    _uiState.value = WeatherUiState.Success(dailyForecast, dailyForecast3, dailyForecast4)
                 },
                 onFailure = { exception ->
                     _uiState.value = WeatherUiState.Error(exception.message ?: "情報の取得に失敗しました")
